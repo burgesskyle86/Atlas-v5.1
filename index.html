@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atlas</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#111111" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <h1>Atlas</h1>
+      <p>Strength • Walk • Ruck • Progress</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="homeScreen" class="screen active">
+      <div class="dashboard-card mission-card">
+        <div class="mission-header">
+          <div>
+            <span class="label">Today's Mission</span>
+            <strong id="todayMissionTitle">Today</strong>
+          </div>
+          <div class="mission-percent" id="weekPercent">0%</div>
+        </div>
+        <div id="todayMissionList" class="mission-list"></div>
+      </div>
+
+      <div class="dashboard-card next-card">
+        <span class="label">What's Next</span>
+        <strong id="whatsNext">Loading...</strong>
+      </div>
+
+      <div class="dashboard-card week-card">
+        <div class="mission-header">
+          <div>
+            <span class="label">This Week</span>
+            <strong id="weekSummaryTitle">Mission Board</strong>
+          </div>
+        </div>
+        <div class="week-progress"><div id="weekProgressBar" class="week-progress-fill"></div></div>
+        <div id="weekStats" class="week-stats"></div>
+        <div id="weekMissionList" class="week-mission-list"></div>
+      </div>
+
+      <div class="dashboard-card ruck-status-card">
+        <div>
+          <span class="label">Last Activity</span>
+          <strong id="lastActivity">None yet</strong>
+        </div>
+        <div>
+          <span class="label">Current Ruck Weight</span>
+          <strong id="currentRuckWeight">-</strong>
+        </div>
+        <div>
+          <span class="label">Ruck Status</span>
+          <strong id="ruckStatus">Building Base</strong>
+        </div>
+        <div>
+          <span class="label">Last Backup</span>
+          <strong id="lastBackup">Never</strong>
+        </div>
+      </div>
+
+      <button id="startWorkout" class="primary" type="button">Start Workout</button>
+      <button data-nav="movementScreen" type="button">Log Walk / Ruck</button>
+      <button data-nav="historyScreen" type="button">History</button>
+      <button data-nav="progressScreen" type="button">Progress</button>
+      <button data-nav="libraryScreen" type="button">Exercise Library</button>
+      <button id="exportBackup" type="button">Export Backup</button>
+      <button id="importBackup" type="button">Import Backup</button>
+      <input id="importFile" type="file" accept="application/json,.json" style="display:none" />
+    </section>
+
+    <section id="workoutScreen" class="screen">
+      <button class="back" data-nav="homeScreen" type="button">Back</button>
+
+      <div class="timer-card">
+        <span class="label">Workout duration</span>
+        <strong id="workoutTimer">00:00</strong>
+      </div>
+
+      <label for="workoutSelect">Workout performed</label>
+      <select id="workoutSelect">
+        <option>Strength Day</option>
+        <option>Athletic Day</option>
+        <option>Growth Day</option>
+      </select>
+
+      <div class="workout-actions">
+        <button id="addExercise" type="button">Add Exercise</button>
+        <button id="resetTemplates" type="button" class="danger">Reset Workout Templates</button>
+      </div>
+
+      <div id="exerciseList"></div>
+
+      <button id="saveWorkout" class="primary" type="button">Save Workout</button>
+      <button id="clearWorkout" type="button">Clear Current Inputs</button>
+    </section>
+
+
+    <section id="movementScreen" class="screen">
+      <button class="back" data-nav="homeScreen" type="button">Back</button>
+      <h2>Log Movement</h2>
+
+      <label for="movementType">Activity type</label>
+      <select id="movementType">
+        <option value="Walk">Walk</option>
+        <option value="Ruck">Ruck</option>
+      </select>
+
+      <div id="ruckWeightWrap" style="display:none">
+        <label for="ruckWeight">Carry weight (lb)</label>
+        <input id="ruckWeight" type="number" inputmode="decimal" step="0.25" placeholder="17.5" />
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="movementDistance">Distance (miles)</label>
+          <input id="movementDistance" type="number" inputmode="decimal" step="0.01" placeholder="2.19" />
+        </div>
+        <div>
+          <label for="movementTime">Time</label>
+          <input id="movementTime" placeholder="41:24 or 41" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="movementAvgHr">Avg HR</label>
+          <input id="movementAvgHr" type="number" inputmode="numeric" placeholder="124" />
+        </div>
+        <div>
+          <label for="movementDifficulty">Difficulty (1-10)</label>
+          <input id="movementDifficulty" type="number" inputmode="numeric" min="1" max="10" placeholder="5" />
+        </div>
+      </div>
+
+      <label for="movementPain">Pain (0-10)</label>
+      <input id="movementPain" type="number" inputmode="numeric" min="0" max="10" placeholder="0" />
+
+      <label for="movementPainLocation">Pain location</label>
+      <select id="movementPainLocation">
+        <option value="">None</option>
+        <option>Feet</option>
+        <option>Ankle</option>
+        <option>Knee</option>
+        <option>Hip</option>
+        <option>Back</option>
+        <option>Shoulder</option>
+        <option>Other</option>
+      </select>
+
+      <label for="movementNotes">Notes</label>
+      <textarea id="movementNotes" placeholder="Socks + insoles felt better"></textarea>
+
+      <button id="saveMovement" class="primary" type="button">Save Movement</button>
+      <button id="clearMovement" type="button">Clear Movement Inputs</button>
+    </section>
+
+    <section id="summaryScreen" class="screen">
+      <button class="back" data-nav="homeScreen" type="button">Home</button>
+      <h2 id="summaryTitle">Workout Complete</h2>
+      <div id="summaryContent"></div>
+      <button class="primary" data-nav="homeScreen" type="button">Home</button>
+      <button data-nav="historyScreen" type="button">History</button>
+    </section>
+
+    <section id="libraryScreen" class="screen">
+      <button class="back" data-nav="workoutScreen" type="button">Back</button>
+      <h2 id="libraryTitle">Exercise Library</h2>
+      <input id="librarySearch" placeholder="Search exercise, muscle, equipment..." />
+      <select id="categoryFilter"></select>
+      <div id="libraryList" class="empty">Loading exercises...</div>
+    </section>
+
+    <section id="historyScreen" class="screen">
+      <button class="back" data-nav="homeScreen" type="button">Back</button>
+      <h2>History</h2>
+      <div id="historyList" class="empty">No saved workouts yet.</div>
+      <button id="deleteHistory" class="danger" type="button">Delete All History</button>
+    </section>
+
+    <section id="progressScreen" class="screen">
+      <button class="back" data-nav="homeScreen" type="button">Back</button>
+      <h2>Progress</h2>
+      <div id="progressList" class="empty">Save a workout to see progress.</div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
